@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "Vita AI Smart Task Manager",
+    "description": "Complete API collection for testing the Vita AI backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "2. Seed Database",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/admin/seed",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["admin", "seed"]
+        }
+      }
+    },
+    {
+      "name": "3. Set Metrics (Scenario A)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"metrics\": {\n    \"water_ml\": 900,\n    \"steps\": 4000,\n    \"sleep_hours\": 6,\n    \"screen_time_min\": 150,\n    \"mood_1to5\": 2\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/admin/setMetrics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["admin", "setMetrics"]
+        }
+      }
+    },
+    {
+      "name": "4. Get Recommendations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/recommendations?time=2025-09-28T15:00:00",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["recommendations"],
+          "query": [
+            {
+              "key": "time",
+              "value": "2025-09-28T15:00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Dismiss Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"taskId\": \"water-500\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/actions/dismiss",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["actions", "dismiss"]
+        }
+      }
+    },
+    {
+      "name": "6. Complete Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"taskId\": \"screen-break-10\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/actions/complete",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["actions", "complete"]
+        }
+      }
+    },
+    {
+      "name": "7. Get Admin State (Debug)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/admin/state",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["admin", "state"]
+        }
+      }
+    },
+    {
+      "name": "Test: Evening Time Window",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/recommendations?time=2025-09-28T20:00:00",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["recommendations"],
+          "query": [
+            {
+              "key": "time",
+              "value": "2025-09-28T20:00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Test: Set Different Metrics",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"metrics\": {\n    \"water_ml\": 2000,\n    \"steps\": 8000,\n    \"sleep_hours\": 5,\n    \"screen_time_min\": 60,\n    \"mood_1to5\": 4\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/admin/setMetrics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["admin", "setMetrics"]
+        }
+      }
+    }
+  ]
+}
